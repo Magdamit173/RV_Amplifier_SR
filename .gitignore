@@ -4,14 +4,32 @@
 *.lck
 *-backups/
 *.bak
+*-rescue*
 fp-info-cache
+sym-lib-table.bak
+fp-lib-table.bak
+_autosave-*
 
-# NI Multisim
-*.ms14
+# LTspice
+*.raw
+*.log
+*.net
+*.op.raw
+*.fft
+*.imp
+*.bjt
+*.dio
+*.mos
+*.jft
+
+# NI Multisim (auto-backups & security copies; keeps your main .ms14/.ms13/.ms12 designs)
+*.ms14.bak
+*.ms13.bak
+*.ms12.bak
 *.mp14
-*.ms13
 *.mp12
-*.ms12
+*_autosave.ms*
+*~.ms*
 
 # VS Code
 .vscode/
@@ -34,3 +52,7 @@ desktop.ini
 *.swo
 *~
 .history
+
+# miscellaneous
+
+Expenses
