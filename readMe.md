@@ -2,7 +2,9 @@
 
 A single-channel (mono) Class-AB audio power amplifier built around the **TDA2030**, powered by a dedicated dual-rail linear power supply using **LM317** and **LM337** voltage regulators. Designed in KiCad 10 and pre-verified using real `.wav` audio processing in **LTspice** alongside equivalent circuit checking in **NI Multisim**.
 
-![3D PCB Render](Plot/3D%20View.png)
+<p align="center">
+  <img src="Plot/3D%20View.png" alt="3D PCB Render">
+</p>
 
 ---
 
@@ -25,7 +27,9 @@ A single-channel (mono) Class-AB audio power amplifier built around the **TDA203
 
 ## Circuit Architecture
 
-![Schematic](Plot/RV_Amplifier_SR.svg)
+<p align="center">
+  <img src="Plot/RV_Amplifier_SR.svg" alt="Schematic">
+</p>
 
 1. **Dual-Rail Linear Power Supply (`LM317` & `LM337`)**
    * Rectifies a $15\text{–}0\text{–}15\text{ V}_{\text{RMS}}$ center-tapped AC supply through a `GBU4A` bridge rectifier (`D1`) and dual $4700\ \mu\text{F}$ bulk filter capacitors (`C1`, `C4`).
@@ -36,6 +40,20 @@ A single-channel (mono) Class-AB audio power amplifier built around the **TDA203
    * Mixes Left and Right channels from the 3.5 mm AUX jack (`J3`) into a mono feed through `R5` and `R6` ($1\text{ k}\Omega$), routed to an external $10\text{ k}\Omega$ volume potentiometer (`RV1`).
    * AC-coupled via `C14` ($1\ \mu\text{F}$) with a $22\text{ k}\Omega$ ground reference (`R7`).
    * Includes local supply decoupling (`220\ \mu\text{F}` + `100\text{ nF}` on both `+VS` and `-VS`), flyback clamp diodes (`D8`, `D9`) for inductive speaker protection, and a Zobel network (`R10` = $1\ \Omega$, `C11` = $220\text{ nF}$) for high-frequency stability.
+
+---
+
+## Simulation Verification
+
+### LTspice
+<p align="center">
+  <img src="Plot/LTspice.png" alt="LTspice Simulation">
+</p>
+
+### NI Multisim
+<p align="center">
+  <img src="Plot/NI%20Multisim.png" alt="NI Multisim Simulation">
+</p>
 
 ---
 
@@ -66,5 +84,3 @@ A single-channel (mono) Class-AB audio power amplifier built around the **TDA203
 | `U1` | 1 | `LM317` | `TO-220-3_Vertical` | Positive adjustable linear regulator |
 | `U2` | 1 | `LM337` | `TO-220-3_Vertical` | Negative adjustable linear regulator |
 | `U3` | 1 | `TDA2030` | `TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm` | 14 W–18 W Hi-Fi audio power amplifier IC |
-
----
